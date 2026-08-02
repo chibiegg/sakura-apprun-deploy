@@ -106,6 +106,41 @@ jobs:
 
 ---
 
+## Authentication
+
+Two ways to authenticate are supported.
+
+### Service principal (recommended)
+
+A service principal keeps the long-lived secret (an RSA private key) on your side and
+sends only a 5-minute signed assertion, which is exchanged for a 1-hour bearer token.
+Register the public key in the control panel first and note the resource ID and KID.
+See the [manual](https://manual.sakura.ad.jp/cloud/controlpanel/service-principal.html).
+
+```yaml
+- uses: chibiegg/sakura-apprun-deploy@v0.0.9
+  with:
+    service_principal_resource_id: ${{ secrets.SAKURACLOUD_SP_RESOURCE_ID }}
+    service_principal_kid: ${{ secrets.SAKURACLOUD_SP_KID }}
+    service_principal_private_key: ${{ secrets.SAKURACLOUD_SP_PRIVATE_KEY }}
+    application_name: my-app
+    image: registry.example.com/namespace/my-app:latest
+```
+
+`service_principal_private_key` accepts either a PEM or that PEM encoded as base64 on
+a single line. All three service principal inputs must be set together.
+
+### API key
+
+```yaml
+- uses: chibiegg/sakura-apprun-deploy@v0.0.9
+  with:
+    access_token: ${{ secrets.APPRUN_ACCESS_TOKEN }}
+    access_secret: ${{ secrets.APPRUN_ACCESS_SECRET }}
+    application_name: my-app
+    image: registry.example.com/namespace/my-app:latest
+```
+
 ## Inputs（入力）
 
 | 名前                         | 必須 | 説明                                                                           |

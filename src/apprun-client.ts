@@ -11,6 +11,13 @@ export const apprunClient = (accessToken: string, accessSecret: string): AppRunC
   };
 };
 
+/** Client authenticated with a service principal bearer token. */
+export const apprunBearerClient = (accessToken: string): AppRunClient => {
+  return {
+    authHeader: `Bearer ${accessToken}`,
+  };
+};
+
 export async function createApplication(client: AppRunClient, application: model.CreateApplicationRequest): Promise<model.CreateApplicationResponse> {
   const request = new Request(`${URL}applications`, {
     method: 'POST',
